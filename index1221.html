@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nishon Digital Command Center</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Zamonaviy Dizayn Elementlari */
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #22c55e;
+            --bg-dark: #0f172a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+          margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        // Sahifa yuklanganda tekshirish
+        window.onload = function() {
+            if (localStorage.getItem('isLogged') === 'true') {
+                document.getElementById('login-overlay').style.display = 'none';
+            }
+            // Sanani yangilash
+            const d = new Date();
+            if(document.getElementById('current-date')) {
+                document.getElementById('current-date').innerText = d.toLocaleDateString('uz-UZ');
+            }
+        }
+    </script>
+</body>
+        }
+
+        /* Chap Menyu */
+        nav {
+            width: 260px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--glass-border);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link {
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: #94a3b8;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: var(--glass);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Asosiy qism */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        /* Statistik Kartochkalar */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .stat-val {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        /* Yangiliklar bo'limi */
+        .news-header {
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .news-item {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .news-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+
+        .news-img {
+            width: 140px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .news-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+
+        .badge {
+            background: var(--primary);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        /* Qorong'u/Yorug' effekt */
+        .glow {
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.1;
+            z-index: -1;
+            top: -100px;
+            right: -100px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<nav>
+    <div class="logo">
+        <i class="fas fa-microchip"></i>
+        NISHON DIGITAL
+    </div>
+    
+    <a href="#" class="nav-link active"><i class="fas fa-home"></i> Bosh sahifa</a>
+    <a href="#" class="nav-link"><i class="fas fa-newspaper"></i> Yangiliklar</a>
+    <a href="#" class="nav-link"><i class="fas fa-users"></i> Davomat (iVMS)</a>
+    <a href="#" class="nav-link"><i class="fas fa-database"></i> SQL Hisobotlar</a>
+    <a href="#" class="nav-link"><i class="fas fa-cog"></i> Sozlamalar</a>
+</nav>
+
+<main>
+    <div class="header-section">
+        <div>
+            <h1 style="margin: 0;">Xush kelibsiz!</h1>
+            <p style="color: #94a3b8;">Nishon tumani raqamli monitoring paneli</p>
+        </div>
+        <div style="background: var(--glass); padding: 10px 20px; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <i class="fas fa-calendar-alt"></i> <span id="current-date"></span>
+        </div>
+    </div>
+
+    <!-- Statistika -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-user-check" style="color: var(--accent);"></i>
+            <p style="color: #94a3b8; margin: 10px 0 0 0;">Bugungi davomat</p>
+            <div class="stat-val">94%</div>
+            <small style="color: var(--accent);">+2% kechagiga nisbatan</small>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-bolt" style="color: #fbbf24;"></i>
+            <p style="color: #94a3b8; margin: 10px 0 0 0;">Yangi loyihalar</p>
+            <div class="stat-val">12 ta</div>
+            <small>Nishon tumanida</small>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-server" style="color: var(--secondary);"></i>
+            <p style="color: #94a3b8; margin: 10px 0 0 0;">Server holati</p>
+            <div class="stat-val">On-line</div>
+            <small style="color: var(--accent);">Ishchi holatda</small>
+        </div>
+    </div>
+
+    <!-- Kontent Grid -->
+    <div class="content-grid">
+        <div>
+            <div class="news-header"><i class="fas fa-stream"></i> So'nggi yangiliklar</div>
+            
+            <div class="news-item">
+                <img src="https://picsum.photos/id/101/200/200" class="news-img">
+                <div class="news-info">
+                    <span class="badge">Texnologiya</span>
+                    <h3>Raqamli Nishon: Yangi tizimlar ishga tushdi</h3>
+                    <p style="color: #94a3b8; font-size: 14px;">Tuman hokimiyatida barcha hujjat aylanishi elektron formatga o'tkazilmoqda...</p>
+                </div>
+            </div>
+
+            <div class="news-item">
+                <img src="https://picsum.photos/id/102/200/200" class="news-img">
+                <div class="news-info">
+                    <span class="badge">Obodonlashtirish</span>
+                    <h3>Yangiobod mahallasi tanib bo'lmas darajada o'zgardi</h3>
+                    <p style="color: #94a3b8; font-size: 14px;">"Obod mahalla" dasturi doirasida 5 km yo'l asfalt qilindi...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- O'ng tarafdagi vidjet -->
+        <div>
+            <div class="news-header"><i class="fas fa-chart-pie"></i> Tezkor havolalar</div>
+            <div style="background: var(--glass); padding: 20px; border-radius: 15px; border: 1px solid var(--glass-border);">
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-file-pdf" style="color: #f87171;"></i> Oxirgi hisobot.pdf
+                    </li>
+                    <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-table" style="color: var(--accent);"></i> iVMS_Log_May.xlsx
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-link" style="color: var(--primary);"></i> Hokimiyat sayti
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Sanani chiqarish
+    const d = new Date();
+    document.getElementById('current-date').innerText = d.toLocaleDateString('uz-UZ');
+</script>
+
+</body>
+</html>
